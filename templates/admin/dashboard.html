@@ -1,0 +1,205 @@
+{% extends "admin/admin_base.html" %}
+
+{% block page_title %}仪表板{% endblock %}
+
+{% block admin_content %}
+<div class="dashboard">
+    <!-- 统计卡片 -->
+    <div class="stats-cards">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="icon">👥</i>
+            </div>
+            <div class="stat-info">
+                <h3>75</h3>
+                <p>总学生数</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="icon">❤️</i>
+            </div>
+            <div class="stat-info">
+                <h3>68</h3>
+                <p>正常心率</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="icon">⚠️</i>
+            </div>
+            <div class="stat-info">
+                <h3>5</h3>
+                <p>需要注意</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="icon">🚨</i>
+            </div>
+            <div class="stat-info">
+                <h3>2</h3>
+                <p>异常心率</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主要内容区域 -->
+    <div class="dashboard-content">
+        <!-- 左侧：心率监测概览 -->
+        <div class="dashboard-left">
+            <div class="card">
+                <div class="card-header">
+                    <h3>实时心率监测</h3>
+                    <span class="last-update">最后更新: <span id="update-time">{{ students[0].last_update if students else '' }}</span></span>
+                </div>
+                <div class="card-body">
+                    <div class="mini-heart-grid">
+                        {% for student in students[:10] %}
+                        <div class="mini-student-card {{ student.status }}">
+                            <div class="mini-name">{{ student.name }}</div>
+                            <div class="mini-heart-rate">{{ student.heart_rate }}</div>
+                            <div class="mini-status {{ student.status }}">{{ student.status }}</div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="view-all">
+                        <a href="{{ url_for('index') }}" class="btn btn-small">查看全部学生</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 活动报告 -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>最近活动</h3>
+                </div>
+                <div class="card-body">
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">🏃</div>
+                            <div class="activity-info">
+                                <p>体育课 - 跑步训练</p>
+                                <span class="activity-time">今天 14:30</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">🧘</div>
+                            <div class="activity-info">
+                                <p>心理健康课 - 放松训练</p>
+                                <span class="activity-time">今天 10:15</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">⚽</div>
+                            <div class="activity-info">
+                                <p>足球社团活动</p>
+                                <span class="activity-time">昨天 16:00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧：系统信息 -->
+        <div class="dashboard-right">
+            <!-- 系统状态 -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>系统状态</h3>
+                </div>
+                <div class="card-body">
+                    <div class="system-status">
+                        <div class="status-item">
+                            <span class="status-label">心率监测设备</span>
+                            <span class="status-value online">在线 (25/25)</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">数据同步</span>
+                            <span class="status-value online">正常</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">服务器状态</span>
+                            <span class="status-value online">运行中</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">数据库连接</span>
+                            <span class="status-value online">正常</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 快速操作 -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>快速操作</h3>
+                </div>
+                <div class="card-body">
+                    <div class="quick-actions">
+                        <a href="{{ url_for('class_management') }}" class="quick-action">
+                            <div class="action-icon">👥</div>
+                            <span>班级管理</span>
+                        </a>
+                        <a href="#" class="quick-action">
+                            <div class="action-icon">📊</div>
+                            <span>生成报告</span>
+                        </a>
+                        <a href="#" class="quick-action">
+                            <div class="action-icon">⚙️</div>
+                            <span>设备设置</span>
+                        </a>
+                        <a href="#" class="quick-action">
+                            <div class="action-icon">📋</div>
+                            <span>活动计划</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 心率统计 -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>心率分布</h3>
+                </div>
+                <div class="card-body">
+                    <div class="heart-rate-distribution">
+                        <div class="distribution-item">
+                            <span class="range">60-70 BPM</span>
+                            <div class="distribution-bar">
+                                <div class="bar-fill" style="width: 20%"></div>
+                            </div>
+                            <span class="count">5人</span>
+                        </div>
+                        <div class="distribution-item">
+                            <span class="range">70-80 BPM</span>
+                            <div class="distribution-bar">
+                                <div class="bar-fill" style="width: 40%"></div>
+                            </div>
+                            <span class="count">10人</span>
+                        </div>
+                        <div class="distribution-item">
+                            <span class="range">80-90 BPM</span>
+                            <div class="distribution-bar">
+                                <div class="bar-fill" style="width: 30%"></div>
+                            </div>
+                            <span class="count">8人</span>
+                        </div>
+                        <div class="distribution-item">
+                            <span class="range">90+ BPM</span>
+                            <div class="distribution-bar">
+                                <div class="bar-fill" style="width: 10%"></div>
+                            </div>
+                            <span class="count">2人</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,140 @@
+{% extends "admin/admin_base.html" %}
+
+{% block page_title %}设备管理{% endblock %}
+
+{% block admin_content %}
+<div class="device-management">
+    <div class="content-header">
+        <h2>设备列表</h2>
+        <div class="header-actions">
+            <button class="btn btn-primary" onclick="addDevice()">
+                <span>+ 添加设备</span>
+            </button>
+            <button class="btn btn-secondary" onclick="refreshDevices()">
+                <span>🔄 刷新</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 设备统计 -->
+    <div class="device-stats">
+        <div class="stat-item">
+            <div class="stat-value">{{ devices|length }}</div>
+            <div class="stat-label">总设备数</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value">{{ devices|selectattr('status', 'equalto', '在线')|list|length }}</div>
+            <div class="stat-label">在线设备</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value">{{ devices|selectattr('status', 'equalto', '离线')|list|length }}</div>
+            <div class="stat-label">离线设备</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value">{{ devices|selectattr('battery', 'lt', 20)|list|length }}</div>
+            <div class="stat-label">低电量设备</div>
+        </div>
+    </div>
+
+    <!-- 设备列表 -->
+    <div class="device-list">
+        <table>
+            <thead>
+                <tr>
+                    <th>设备ID</th>
+                    <th>设备名称</th>
+                    <th>类型</th>
+                    <th>MAC地址</th>
+                    <th>状态</th>
+                    <th>电量</th>
+                    <th>绑定学生</th>
+                    <th>最后活动</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for device in devices %}
+                <tr>
+                    <td>{{ device.id }}</td>
+                    <td>{{ device.name }}</td>
+                    <td>{{ device.type }}</td>
+                    <td class="mac-address">{{ device.mac_address }}</td>
+                    <td>
+                        <span class="status-badge status-{{ device.status }}">
+                            {{ device.status }}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="battery-indicator">
+                            <div class="battery-level" data-battery="{{ device.battery }}"></div>
+                            <span class="battery-text">{{ device.battery }}%</span>
+                        </div>
+                    </td>
+                    <td>{{ device.student }}</td>
+                    <td class="last-active">{{ device.last_active }}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-small edit-btn" data-device-id="{{ device.id }}">编辑</button>
+                            <button class="btn btn-small btn-danger delete-btn" data-device-id="{{ device.id }}">删除</button>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 设备操作面板 -->
+    <div class="device-actions-panel">
+        <h3>批量操作</h3>
+        <div class="action-buttons">
+            <button class="btn btn-secondary" onclick="batchCheck()">批量检查</button>
+            <button class="btn btn-secondary" onclick="exportDevices()">导出列表</button>
+            <button class="btn btn-warning" onclick="batchReboot()">批量重启</button>
+        </div>
+    </div>
+</div>
+
+<!-- 添加设备模态框 -->
+<div id="addDeviceModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>添加新设备</h3>
+            <span class="close" onclick="closeModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <form id="deviceForm">
+                <div class="form-group">
+                    <label for="deviceName">设备名称:</label>
+                    <input type="text" id="deviceName" name="deviceName" required>
+                </div>
+                <div class="form-group">
+                    <label for="deviceType">设备类型:</label>
+                    <select id="deviceType" name="deviceType" required>
+                        <option value="手环">手环</option>
+                        <option value="基站">基站</option>
+                        <option value="传感器">传感器</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="macAddress">MAC地址:</label>
+                    <input type="text" id="macAddress" name="macAddress" placeholder="AA:BB:CC:DD:EE:FF" required>
+                </div>
+                <div class="form-group">
+                    <label for="bindStudent">绑定学生:</label>
+                    <select id="bindStudent" name="bindStudent">
+                        <option value="">未绑定</option>
+                        {% for student in students %}
+                        <option value="{{ student.name }}">{{ student.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeModal()">取消</button>
+            <button class="btn btn-primary" onclick="saveDevice()">保存</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

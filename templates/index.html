@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <header>
+        <h1>班级心率检测管理系统</h1>
+        <div class="user-controls">
+            {% if session.username %}
+                <span>欢迎, {{ session.username }}</span>
+                <a href="{{ url_for('admin_dashboard') }}" class="btn">管理后台</a>
+                <a href="{{ url_for('logout') }}" class="btn">退出</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="btn">控制台登录</a>
+            {% endif %}
+        </div>
+    </header>
+    
+    <main>
+        <h2>学生心率监测</h2>
+        <div class="heart-rate-grid">
+            {% for student in students %}
+            <div class="student-card {{ student.status }}">
+                <div class="student-name">{{ student.name }}</div>
+                <div class="heart-rate">{{ student.heart_rate }}</div>
+                <div class="bpm">BPM</div>
+                <div class="status {{ student.status }}">{{ student.status }}</div>
+                <div class="update-time">更新: {{ student.last_update }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+</div>
+{% endblock %}

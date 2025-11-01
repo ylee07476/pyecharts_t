@@ -1,0 +1,38 @@
+{% extends "admin/admin_base.html" %}
+
+{% block page_title %}班级管理{% endblock %}
+
+{% block admin_content %}
+<div class="content-header">
+    <h2>班级列表</h2>
+    <button class="btn btn-primary">添加班级</button>
+</div>
+
+<div class="class-list">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>班级名称</th>
+                <th>负责教师</th>
+                <th>学生人数</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for class in classes %}
+            <tr>
+                <td>{{ class.id }}</td>
+                <td>{{ class.name }}</td>
+                <td>{{ class.teacher }}</td>
+                <td>{{ class.student_count }}</td>
+                <td>
+                    <button class="btn btn-small">编辑</button>
+                    <button class="btn btn-small btn-danger">删除</button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

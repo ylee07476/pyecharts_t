@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}{% if post %}编辑文章{% else %}新建文章{% endif %} - 我的网站{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">{% if post %}编辑文章{% else %}新建文章{% endif %}</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">标题</label>
+                        <input type="text" class="form-control" id="title" name="title" 
+                               value="{{ post.title if post }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="content" class="form-label">内容</label>
+                        <textarea class="form-control" id="content" name="content" rows="10" required>{{ post.content if post }}</textarea>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="published" name="published" 
+                               {% if post and post.published %}checked{% endif %}>
+                        <label class="form-check-label" for="published">发布文章</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary">{% if post %}更新{% else %}创建{% endif %}</button>
+                    <a href="{{ url_for('admin') }}" class="btn btn-secondary">取消</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

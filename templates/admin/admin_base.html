@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}管理后台 - 班级心率检测管理系统{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-body">
+    <div class="admin-container">
+        <aside class="sidebar">
+            <h2>管理系统</h2>
+            <nav>
+                <ul>
+                    <li><a href="{{ url_for('index') }}" {% if request.endpoint == 'index' %}class="active"{% endif %}>首页</a></li>
+                    <li><a href="{{ url_for('admin_dashboard') }}" {% if request.endpoint == 'admin_dashboard' %}class="active"{% endif %}>仪表板</a></li>
+                    <li><a href="{{ url_for('class_management') }}" {% if request.endpoint == 'class_management' %}class="active"{% endif %}>班级管理</a></li>
+                    <li><a href="#" {% if request.endpoint == 'teacher_management' %}class="active"{% endif %}>教师管理</a></li>
+                    <li><a href="{{ url_for('device_management') }}" {% if request.endpoint == 'device_management' %}class="active"{% endif %}>设备管理</a></li>
+                    <li><a href="#" {% if request.endpoint == 'activity_report' %}class="active"{% endif %}>活动报告</a></li>
+                    <li><a href="#" {% if request.endpoint == 'training_module' %}class="active"{% endif %}>训练模块</a></li>
+                </ul>
+            </nav>
+        </aside>
+        
+        <main class="admin-main">
+            <header class="admin-header">
+                <h1>{% block page_title %}管理后台{% endblock %}</h1>
+                <div class="admin-user">
+                    <span>欢迎, {{ session.username }}</span>
+                    <a href="{{ url_for('logout') }}">退出</a>
+                </div>
+            </header>
+            
+            <div class="admin-content">
+                {% block admin_content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
